@@ -1,4 +1,5 @@
-from calculator import add, subtract, fibonacci, is_even
+import pytest
+from calculator import add, subtract, fibonacci, is_even, divide
 
 
 def test_add():
@@ -23,3 +24,13 @@ def test_is_even():
     assert is_even(-2) == True
     assert is_even(1) == False
     assert is_even(-3) == False
+
+
+def test_divide_normal():
+    assert divide(10, 2) == 5
+    assert divide(7, 2) == 3.5
+
+
+def test_divide_by_zero():
+    with pytest.raises(ValueError, match="cannot divide by zero"):
+        divide(10, 0)
