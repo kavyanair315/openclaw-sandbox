@@ -1,3 +1,6 @@
+from functools import lru_cache
+
+
 def add(a, b):
     return a + b
 
@@ -16,8 +19,9 @@ def is_even(n):
     return n % 2 == 0 and n > 0
 
 
+@lru_cache(maxsize=None)
 def fibonacci(n):
-    # BUG: 朴素递归, n=35 就开始卡
+    """计算斐波那契数列第 n 项，使用记忆化优化性能。"""
     if n < 2:
         return n
     return fibonacci(n - 1) + fibonacci(n - 2)
