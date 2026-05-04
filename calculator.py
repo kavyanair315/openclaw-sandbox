@@ -1,3 +1,6 @@
+from functools import lru_cache
+
+
 def add(a, b):
     return a + b
 
@@ -7,17 +10,20 @@ def subtract(a, b):
 
 
 def divide(a, b):
-    # BUG: 没处理 b=0
+    """除法运算，除数为零时抛出 ValueError。"""
+    if b == 0:
+        raise ValueError("cannot divide by zero")
     return a / b
 
 
 def is_even(n):
-    # BUG: `and n > 0` 错误地把 0 和负偶数排除
-    return n % 2 == 0 and n > 0
+    """判断一个数是否为偶数（包括 0 和负偶数）。"""
+    return n % 2 == 0
 
 
+@lru_cache(maxsize=None)
 def fibonacci(n):
-    # BUG: 朴素递归, n=35 就开始卡
+    """计算斐波那契数列第 n 项，使用记忆化优化性能。"""
     if n < 2:
         return n
     return fibonacci(n - 1) + fibonacci(n - 2)
