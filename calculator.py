@@ -9,6 +9,10 @@ def subtract(a, b):
     return a - b
 
 
+def multiply(a, b):
+    return a * b
+
+
 def divide(a, b):
     """除法运算，除数为零时抛出 ValueError。"""
     if b == 0:
