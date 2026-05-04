@@ -15,8 +15,8 @@ def divide(a, b):
 
 
 def is_even(n):
-    # BUG: `and n > 0` 错误地把 0 和负偶数排除
-    return n % 2 == 0 and n > 0
+    """判断一个数是否为偶数（包括 0 和负偶数）。"""
+    return n % 2 == 0
 
 
 @lru_cache(maxsize=None)
