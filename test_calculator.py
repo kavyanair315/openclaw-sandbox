@@ -1,4 +1,5 @@
-from calculator import add, subtract, fibonacci
+import pytest
+from calculator import add, subtract, fibonacci, divide
 
 
 def test_add():
@@ -16,3 +17,13 @@ def test_fibonacci():
     assert fibonacci(1) == 1
     assert fibonacci(10) == 55
     assert fibonacci(50) == 12586269025
+
+
+def test_divide_normal():
+    assert divide(10, 2) == 5
+    assert divide(7, 2) == 3.5
+
+
+def test_divide_by_zero():
+    with pytest.raises(ValueError, match="cannot divide by zero"):
+        divide(10, 0)

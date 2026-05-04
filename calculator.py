@@ -10,7 +10,9 @@ def subtract(a, b):
 
 
 def divide(a, b):
-    # BUG: 没处理 b=0
+    """除法运算，除数为零时抛出 ValueError。"""
+    if b == 0:
+        raise ValueError("cannot divide by zero")
     return a / b
 
 
